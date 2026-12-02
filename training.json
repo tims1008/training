@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T07:27:12.475Z",
+ "updated": "2026-12-02T10:03:55.372Z",
  "currentWeek": 47,
  "sessions": {
   "32:2": {
@@ -5518,6 +5518,21 @@
    "note": "Zäh hat sich heute nur der face pull angefühlt",
    "back": "",
    "date": "2026-11-28"
+  },
+  "47:4": {
+   "entries": {
+    "l1": [
+     {
+      "w": 12,
+      "r": 15
+     }
+    ]
+   },
+   "rpe": {},
+   "alt": {},
+   "note": "",
+   "back": "",
+   "date": "2026-12-02"
   }
  }
 }
