@@ -288,7 +288,34 @@ var PLAN={
   ex("l2","cable-curl","Cable Curl",3,8,12,"8"),
   ex("l3","pushdown","Triceps Pushdown",3,8,12,"8"),
   ex("l4","hammer","Hammer Curl",3,8,12,"8"),
-  ex("l5","chestpress","Machine Chest Press",3,8,12,"8")]}]}
+  ex("l5","chestpress","Machine Chest Press",3,8,12,"8")]}]},
+4:{label:"Brustfokus",weeks:[49,50,51,52,53,54],days:[
+ {short:"Beine",title:"Beine",items:[
+  ex("m1","legpress","Beinpresse",3,8,12,"8",{cue:"Nur so tief, wie das Becken flach auf dem Sitz bleibt. Löst sich der untere Rücken, ist es zu tief."}),
+  ex("m2","legcurl-lying","Liegender Beinbeuger",3,8,12,"8"),
+  ex("m3","hipthrust","Hip Thrust Maschine",3,8,12,"8",{cue:"Kinn zur Brust, Rippen unten. Oben nicht überstrecken. Maschine belegt? Zieh die Übung vor. Als Ersatz Glute-Kickback, drei volle Sätze bei 20 kg."}),
+  ex("m4","calf","Wadenpresse an der Beinpresse",3,10,15,"8",{cue:"Ballen an die untere Kante, Knie fast gestreckt, unten dehnen lassen."}),
+  ex("m5","legext","Beinstrecker",2,10,15,"8")]},
+ {short:"Drücken",title:"Brust, Schulter, Trizeps",items:[
+  ex("n1","ohp-db","Kurzhantel-Schulterdrücken sitzend",3,6,10,"8",{cue:"Bleibt die erste Übung des Tages, vor dem Chest Press. Zieht die linke Schulter, Gewicht runter und in die Notiz — nicht durchbeißen."}),
+  ex("n2","chestpress","Machine Chest Press",3,8,12,"8"),
+  ex("n3","pecdeck","Pec Deck oder Cable Fly",3,10,15,"8",{cue:"Neu im Block. Die App zeigt als letzten Wert 53 kg aus dem September — nach drei Monaten Pause zu viel. Erste Einheit ist ein Einstellversuch: Start 45 kg, bei 15 lockeren Wiederholungen direkt in derselben Einheit auf 50 und das in die Notiz."}),
+  ex("n4","pushdown","Triceps Pushdown",3,10,15,"8"),
+  ex("n5","latraise","Seitheben (Kurzhantel oder Maschine)",3,12,15,"8",{cue:"Schwerer Slot, der leichte steht auf Tag 4. Start bei 14 kg, nicht 12 — die App schlägt halten vor, aber 12 kg standen sechs Einheiten lang bei 39–42 Wiederholungen. Sechs flache Sitzungen sind genug Beleg, dass Warten nicht funktioniert. Erwartung 13/11/11."})]},
+ {short:"Ziehen",title:"Rücken, Bizeps, Rear Delts",items:[
+  ex("o1","lat-neutral","Lat Pulldown, neutraler Griff",3,8,12,"8"),
+  ex("o2","row-cs","Chest-Supported Row",3,8,12,"8",{cue:"Zug aus dem Ellenbogen. Oberkörper bleibt am Polster, kein Nachschwingen."}),
+  ex("o3","row-single","Einarmiges Kabelrudern",2,10,12,"8",{cue:"Neu im Block. Ergänzt den Chest-Supported Row um eine einseitige Variante."}),
+  ex("o4","sapd","Straight-Arm Pulldown",2,12,15,"8"),
+  ex("o5","facepull","Face Pull",2,12,15,"8"),
+  ex("o6","incl-curl","Incline Dumbbell Curl",3,8,12,"8",{cue:"Arme gerade hängen lassen, nicht leicht angewinkelt."})]},
+ {short:"Brust 2",title:"Brust, Schulter, Arme, Rear Delts",items:[
+  ex("p1","chestpress","Machine Chest Press",3,8,12,"8",{cue:"Steht jetzt vorne statt am Ende. Genau das hat am 5. Dezember den Unterschied gemacht."}),
+  ex("p2","pecdeck","Pec Deck oder Cable Fly",3,10,15,"8"),
+  ex("p3","latraise-light","Seitheben, leichter Slot",3,15,20,"8",{cue:"Start bei 10 kg — keine Historie, weil der Slot neu ist. Bewusst leichter als an Tag 2, dafür hohe Wiederholungen: längere Spannungszeit statt mehr Last."}),
+  ex("p4","rear-fly","Rear Delt Fly, Brust an Schrägbank",3,12,15,"8",{cue:"Start bei 6 kg, nicht 5 — die App schlägt halten vor, weil in W48 eine Wiederholung zu 15/15/15 fehlte. Der Rundlauf nach unten ist trotzdem abgeschlossen: 6 kg brachten 35 Wdh, 5 kg jetzt 44–45. Tonnagegleichstand wäre 13/12/12. Ausführung: Bauch auf einer 30–45°-Schrägbank, Brust liegt auf, Arme hängen lassen, Ellenbogen leicht gebeugt, seitlich nach oben führen. Kein Schwung, Daumen nach unten."}),
+  ex("p5","cable-curl","Cable Curl",2,8,12,"8"),
+  ex("p6","oh-tri","Überkopf-Trizepsstrecken am Kabel",3,10,12,"8")]}]}
 };
 
 var WEEK_META={
@@ -309,17 +336,23 @@ var WEEK_META={
 45:{phase:"Erhalt",rpe:"8",note:"Schulterdrücken darf auf 20 kg, wenn die letzten zwei Wochen beschwerdefrei waren. Danach wieder zwei Wochen halten."},
 46:{phase:"Erhalt",rpe:"8",note:"Sitzt eine Übung zwei Wochen in Folge am unteren Ende ihres Bereichs, geh eine Stufe runter und füll den Bereich."},
 47:{phase:"Erhalt",rpe:"8",note:"Warnsignal im Blick behalten: gleiches Gewicht, gleiches RPE, weniger Wiederholungen — zweimal in Folge bei derselben Übung."},
-48:{phase:"Erhalt",rpe:"8",note:"Letzte Woche im Defizit. Ab dem 21. Dezember drei Wochen Erhalt über die Feiertage, danach entscheiden wir neu."}};
+48:{phase:"Erhalt",rpe:"8",note:"Letzte Woche im Defizit. Ab dem 21. Dezember drei Wochen Erhalt über die Feiertage, danach entscheiden wir neu."},
+49:{phase:"Brustfokus",rpe:"8",note:"Neuer Block. Brust verdoppelt von 6 auf 12 Sätze, Arme von 16 auf 10 gekürzt. Pec Deck ist neu — erste Einheit ist ein Einstellversuch fürs Gewicht. Tag 4 wiederholt Tag 2 nicht mehr, sondern ergänzt ihn."},
+50:{phase:"Brustfokus",rpe:"8",note:"Sofort-Regel gilt ab jetzt: Schafft eine Übung in der ersten Einheit an einem neuen Gewicht sofort alle Sätze am oberen Ende, zählt das als beide Bestätigungen. Keine Wartewoche."},
+51:{phase:"Brustfokus",rpe:"8",note:"Feiertage. Ausgefallene oder verkürzte Einheiten sind kein Deload und müssen keiner sein. Nimm die Gewichte danach da auf, wo du aufgehört hast — nach drei bis fünf Tagen Pause verlierst du nichts."},
+52:{phase:"Brustfokus",rpe:"8",note:"Zurück in den Rhythmus. Erwarte keine Bestwerte in der ersten Einheit nach einer Unterbrechung. Kein Deload nach Kalender — nur bei zwei unerklärten Rückgängen, RPE-Drift auf 9, oder wenn Schlaf und Motivation nachlassen."},
+53:{phase:"Aufbau",rpe:"8",note:"Kalorien steigen. Mehr Energie heißt mehr Erholung: Wo du im Dezember feststecktest, sollte sich jetzt etwas bewegen — vor allem in den Sätzen 2 und 3."},
+54:{phase:"Aufbau",rpe:"8",note:"Letzte Woche des Blocks. Danach Bilanz: Was hat sich bei Brust und Rücken getan, und war die Kürzung bei den Armen richtig?"}};
 
 var REST={legpress:180,hipthrust:150,"lat-wide":150,"lat-neutral":150,chestpress:150,"ohp-db":150,
  "row-cs":120,"legcurl-lying":90,"row-single":90,"incl-curl":90,legcurl:90,pecdeck:75,legext:75,calf:75,pullover:75,
  pushdown:75,"oh-tri":75,"oh-tri-db":75,"rope-pd":75,"curl-mach":75,"cable-curl":75,preacher:75,hammer:75,
- latraise:60,"rear-fly":60,reardelt:60,facepull:60,sapd:60,abduction:60};
-var INC={legpress:5,hipthrust:5,"lat-wide":5,"lat-neutral":5,"row-cs":5,chestpress:5,pecdeck:5,
- abduction:5,calf:5,"incl-curl":2,hammer:2,"ohp-db":2,"rear-fly":2};
+ latraise:60,"latraise-light":60,"rear-fly":60,reardelt:60,facepull:60,sapd:60,abduction:60};
+var INC={legpress:5,hipthrust:5,"lat-wide":5,"lat-neutral":5,"row-cs":5,chestpress:2.5,pecdeck:5,
+ abduction:5,calf:5,"incl-curl":2,hammer:2,"ohp-db":2,"rear-fly":1,latraise:2,"latraise-light":2};
 function restFor(e){return REST[e.move]||90}
 function incFor(e){return INC[e.move]||2.5}
-function blockOf(w){return w<=36?1:(w<=42?2:3)}
+function blockOf(w){return w<=36?1:(w<=42?2:(w<=48?3:4))}
 function effSets(n,dl){return dl?Math.max(1,Math.round(n/2)):n}
 
 /* ================= Helfer ================= */
@@ -548,6 +581,7 @@ var ALTS={
  pecdeck:["Kabel-Fly","Machine Chest Press"],
  "ohp-db":["Schulterpresse Maschine","Schulterdrücken am Kabel"],
  latraise:["Machine Lateral Raise","Seitheben am Kabel"],
+ "latraise-light":["Machine Lateral Raise","Seitheben am Kabel"],
  legpress:["Hackenschmidt-Maschine","Beinpresse liegend","Ausfallschritte mit Kurzhanteln"],
  hipthrust:["Glute Bridge an der Multipresse","Kabel Pull-through","Glute-Kickback Maschine"],
  legcurl:["Liegender Beinbeuger","Stehender Beinbeuger einbeinig"],
@@ -813,7 +847,7 @@ document.addEventListener("click",function(ev){
 
  if(a==="w-"){if(state.currentWeek>31){state.currentWeek--;saveLocal();scheduleSync();ui.cue=null;
   ui.drafts={};render()}return}
- if(a==="w+"){if(state.currentWeek<48){state.currentWeek++;saveLocal();scheduleSync();ui.cue=null;
+ if(a==="w+"){if(state.currentWeek<54){state.currentWeek++;saveLocal();scheduleSync();ui.cue=null;
   ui.drafts={};render()}return}
  if(a==="day"){ui.day=+t.getAttribute("data-d");ui.cue=null;ui.drafts={};render();
   window.scrollTo(0,0);return}
