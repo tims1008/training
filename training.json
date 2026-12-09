@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T08:39:14.332Z",
+ "updated": "2026-12-09T08:41:35.541Z",
  "currentWeek": 48,
  "sessions": {
   "32:2": {
@@ -5906,13 +5906,18 @@
      {
       "w": 14,
       "r": 11
+     },
+     {
+      "w": 14,
+      "r": 10
      }
     ]
    },
    "rpe": {
     "l1": 8,
     "l2": 8,
-    "l3": 8
+    "l3": 8,
+    "l4": 8
    },
    "alt": {},
    "note": "Leichte kopfschmerzen, darum nicht die volle leistung abrufbar und etwas längere pausen zwischen den sätzen",
