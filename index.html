@@ -353,6 +353,10 @@ var INC={legpress:5,hipthrust:5,"lat-wide":5,"lat-neutral":5,"row-cs":5,chestpre
 function restFor(e){return REST[e.move]||90}
 function incFor(e){return INC[e.move]||2.5}
 function blockOf(w){return w<=36?1:(w<=42?2:(w<=48?3:4))}
+/* Wochengrenzen aus PLAN ableiten, nicht hart eintragen — sonst sperrt
+   beim naechsten Block wieder ein vergessenes Limit die Navigation. */
+var ALLW=Object.keys(PLAN).reduce(function(a,k){return a.concat(PLAN[k].weeks)},[]);
+var MINW=Math.min.apply(null,ALLW),MAXW=Math.max.apply(null,ALLW);
 function effSets(n,dl){return dl?Math.max(1,Math.round(n/2)):n}
 
 /* ================= Helfer ================= */
@@ -628,8 +632,8 @@ function render(){
 
  h+='<div class="head"><div class="eyebrow">Block '+blockOf(week)+' · '+esc(block.label)+'</div>'+
   '<div class="weekrow"><div class="weeknum">'+week+'</div><div class="weeklab">Woche</div>'+
-  '<div class="step"><button class="stepbtn" data-a="w-" '+(week<=31?"disabled":"")+'>−</button>'+
-  '<button class="stepbtn" data-a="w+" '+(week>=48?"disabled":"")+'>+</button></div></div>';
+  '<div class="step"><button class="stepbtn" data-a="w-" '+(week<=MINW?"disabled":"")+'>−</button>'+
+  '<button class="stepbtn" data-a="w+" '+(week>=MAXW?"disabled":"")+'>+</button></div></div>';
  h+='<div class="rail">'+block.weeks.map(function(w){
   var c="seg"+(w<week?" done":"")+(w===week?" now":"")+(WEEK_META[w].deload?" dl":"");
   return '<div class="'+c+'"></div>'}).join("")+'</div>';
@@ -845,9 +849,9 @@ document.addEventListener("click",function(ev){
  if(a==="closesheet"&&!ev.target.closest("[data-stop]")||a==="closesheet"&&t.tagName==="BUTTON"){
   document.getElementById("sheethost").innerHTML="";return}
 
- if(a==="w-"){if(state.currentWeek>31){state.currentWeek--;saveLocal();scheduleSync();ui.cue=null;
+ if(a==="w-"){if(state.currentWeek>MINW){state.currentWeek--;saveLocal();scheduleSync();ui.cue=null;
   ui.drafts={};render()}return}
- if(a==="w+"){if(state.currentWeek<54){state.currentWeek++;saveLocal();scheduleSync();ui.cue=null;
+ if(a==="w+"){if(state.currentWeek<MAXW){state.currentWeek++;saveLocal();scheduleSync();ui.cue=null;
   ui.drafts={};render()}return}
  if(a==="day"){ui.day=+t.getAttribute("data-d");ui.cue=null;ui.drafts={};render();
   window.scrollTo(0,0);return}
