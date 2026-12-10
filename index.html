@@ -348,10 +348,14 @@ var REST={legpress:180,hipthrust:150,"lat-wide":150,"lat-neutral":150,chestpress
  "row-cs":120,"legcurl-lying":90,"row-single":90,"incl-curl":90,legcurl:90,pecdeck:75,legext:75,calf:75,pullover:75,
  pushdown:75,"oh-tri":75,"oh-tri-db":75,"rope-pd":75,"curl-mach":75,"cable-curl":75,preacher:75,hammer:75,
  latraise:60,"latraise-light":60,"rear-fly":60,reardelt:60,facepull:60,sapd:60,abduction:60};
-var INC={legpress:5,hipthrust:5,"lat-wide":5,"lat-neutral":5,"row-cs":5,chestpress:2.5,pecdeck:5,
+var INC={legpress:5,hipthrust:2.5,"lat-wide":5,"lat-neutral":5,"row-cs":5,chestpress:2.5,pecdeck:5,
  abduction:5,calf:5,"incl-curl":2,hammer:2,"ohp-db":2,"rear-fly":1,latraise:2,"latraise-light":2};
 function restFor(e){return REST[e.move]||90}
 function incFor(e){return INC[e.move]||2.5}
+/* Nie mehr als ~8% der aktuellen Last auf einmal. Ein 20%-Sprung wie Hip Thrust
+   25->30 kostet mehr Wiederholungen, als er an Last bringt (W49 Tag 1: 8/8/8). */
+function capSteps(st,inc,kg){if(st<=0||!kg)return st;
+ return Math.min(st,Math.max(1,Math.floor(kg*0.08/inc)))}
 function blockOf(w){return w<=36?1:(w<=42?2:(w<=48?3:4))}
 /* Wochengrenzen aus PLAN ableiten, nicht hart eintragen — sonst sperrt
    beim naechsten Block wieder ein vergessenes Limit die Navigation. */
@@ -410,7 +414,7 @@ function verdict(e,sets,logged,rpe){
  var mixed=logged.some(function(s){return s.w!==base});
  var tail=mixed?" (gewertet: die Sätze mit "+fmt(base)+" kg)":"";
  return{kind:d.steps>0?"up":d.steps<0?"down":"hold",
-  text:d.why+tail+". Nächstes Mal "+stepTxt(d.steps,incFor(e))+"."}}
+  text:d.why+tail+". Nächstes Mal "+stepTxt(capSteps(d.steps,incFor(e),base),incFor(e))+"."}}
 
 function recommend(e,last,dl){
  if(!last||!last.sets.length)return{kg:"—",
@@ -421,7 +425,8 @@ function recommend(e,last,dl){
  if(!reps.length)return null;
  var inc=incFor(e);
  if(dl)return{kg:fmt(base)+" kg",text:"Deload: Gewicht bleibt, halbe Satzzahl, kein Satz über RPE 7."};
- var d=decide(e,reps,last.rpe),target=Math.max(inc,base+d.steps*inc);
+ var d=decide(e,reps,last.rpe);d.steps=capSteps(d.steps,inc,base);
+ var target=Math.max(inc,base+d.steps*inc);
  if(d.steps===0)return{kg:fmt(base)+" kg",
   text:"Letztes Mal "+d.why+". Gewicht halten, Ziel "+e.high+" Wiederholungen in allen Sätzen."};
  return{kg:fmt(target)+" kg",text:"Letztes Mal "+d.why+". Heute "+stepTxt(d.steps,inc)+
@@ -727,6 +732,10 @@ function render(){
   '<p class="help"><b>Gewicht bleibt</b>, bis du in <b>allen</b> Sätzen das obere Ende des '+
   'Wiederholungsbereichs bei der Ziel-RPE schaffst. Dann einen Stift höher. Danach fällst du ans '+
   'untere Ende zurück und arbeitest dich wieder hoch.</p>'+
+  '<p class="help" style="margin-top:10px"><b>Eine</b> solche Einheit reicht — es gibt keine '+
+  'Wartewoche. Dafür ist ein Sprung auf <b>rund 8 % der aktuellen Last</b> gedeckelt. Ein größerer '+
+  'kostet mehr Wiederholungen, als er an Last bringt: Hip Thrust 25→30 kg brachte 8/8/8 statt der '+
+  '10/10/10, die 27,5 kg gebracht hätten.</p>'+
   '<p class="help" style="margin-top:10px"><b>RPE 8</b> heißt zwei Wiederholungen im Tank, '+
   '<b>RPE 9</b> eine. Bei RPE 6–7 schlage ich einen größeren Sprung vor, bei RPE 9–10 bremse ich. '+
   'Gewicht immer gleich notieren — bei zwei Stapeln pro Seite.</p></section>';
