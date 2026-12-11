@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T10:43:18.140Z",
+ "updated": "2026-12-11T10:45:41.207Z",
  "currentWeek": 49,
  "sessions": {
   "32:2": {
@@ -6086,6 +6086,10 @@
      {
       "w": 14,
       "r": 9
+     },
+     {
+      "w": 14,
+      "r": 9
      }
     ]
    },
@@ -6093,7 +6097,8 @@
     "n1": 8,
     "n2": 8,
     "n3": 8,
-    "n4": 8
+    "n4": 8,
+    "n5": 8
    },
    "alt": {},
    "note": "14 kg bei seitheben ganz am ende sind vielleicht zu viel?",
