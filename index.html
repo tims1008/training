@@ -187,6 +187,22 @@ body{margin:0;background:var(--iron);color:var(--chalk);font-family:var(--body);
  color:var(--dim);margin-top:8px;display:block}
 .sheet-in input{width:100%;height:42px;padding:0 10px;margin-top:4px;background:var(--iron);
  border:1px solid var(--rule);border-radius:2px;color:var(--chalk);font-family:var(--mono);font-size:13px}
+.ordbar{display:flex;align-items:center;gap:10px;margin:-4px 0 14px}
+.ordbtn{background:none;border:1px solid var(--rule);border-radius:2px;padding:7px 10px;
+ font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+ color:var(--dust);cursor:pointer}
+.ordnote{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+ color:var(--brass)}
+.ordlist{margin:12px 0 4px}
+.ordrow{display:flex;align-items:center;gap:11px;height:46px;margin-bottom:6px;padding:0 11px;
+ background:var(--iron);border:1px solid var(--rule);border-radius:2px;transition:transform .16s ease;
+ touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
+.ordrow.lift{background:var(--cast);border-color:var(--cobalt);position:relative;z-index:2;
+ transition:none;box-shadow:0 9px 22px rgba(0,0,0,.45);cursor:grabbing}
+.ordn{font-family:var(--mono);font-size:11px;color:var(--dim);min-width:18px}
+.ordnm{flex:1;font-size:13px;line-height:1.3;color:var(--chalk);overflow:hidden;
+ text-overflow:ellipsis;white-space:nowrap}
+.ordgrip{color:var(--dim);font-size:16px;line-height:1}
 .status{font-family:var(--mono);font-size:11px;color:var(--brass);min-height:16px;line-height:1.5}
 </style>
 </head>
@@ -523,13 +539,15 @@ function buildExport(){
  .sort(function(a,b){var x=a.split(":").map(Number),y=b.split(":").map(Number);
   return x[0]-y[0]||x[1]-y[1]});
  if(!keys.length)return "Noch keine Sätze eingetragen.";
- var out=["TRAININGSLOG W31–48","==================="];
+ var hd="TRAININGSLOG W"+MINW+"–W"+MAXW;
+ var out=[hd,new Array(hd.length+1).join("=")];
  keys.forEach(function(k){
   var p=k.split(":").map(Number),w=p[0],dn=p[1],s=state.sessions[k];
   var day=PLAN[blockOf(w)].days[dn-1],meta=WEEK_META[w]||{};
   out.push("");
   out.push("W"+w+" · Tag "+dn+" — "+day.title+(meta.deload?" (Deload)":"")+(s.date?"  ["+s.date+"]":""));
-  day.items.forEach(function(e){
+  if(orderChanged(day,s))out.push("  Reihenfolge: abweichend vom Plan, wie hier aufgeführt");
+  itemsOf(day,s).forEach(function(e){
    var sets=s.entries[e.id];if(!sets||!sets.length)return;
    var txt=sets.map(function(x){return x.w===null?String(x.r):fmt(x.w)+"kg×"+x.r}).join(", ");
    var rp=(s.rpe||{})[e.id],al=(s.alt||{})[e.id];
@@ -615,6 +633,22 @@ function patchSession(patch){
  state.sessions[k]=Object.assign({},s,patch,{date:s.date||todayISO()});
  saveLocal();scheduleSync()}
 
+/* Reihenfolge pro Einheit. Der Plan bleibt die Vorgabe; order ueberschreibt sie
+   nur fuer diese eine Einheit. Saetze haengen an e.id, nicht an der Position,
+   also aendert ein Umsortieren keinen eingetragenen Wert und keine Empfehlung. */
+function itemsOf(day,S){
+ var ord=(S||sess()).order;
+ if(!ord||!ord.length)return day.items;
+ var byId={};day.items.forEach(function(e){byId[e.id]=e});
+ var out=[],seen={};
+ ord.forEach(function(id){if(byId[id]&&!seen[id]){seen[id]=1;out.push(byId[id])}});
+ day.items.forEach(function(e){if(!seen[e.id])out.push(e)});
+ return out}
+function orderChanged(day,S){
+ var a=itemsOf(day,S);
+ for(var i=0;i<a.length;i++)if(a[i]!==day.items[i])return true;
+ return false}
+
 function lastTime(e){
  var best=null,w0=state.currentWeek,d0=ui.day,cur=altOf(e);
  Object.keys(state.sessions).forEach(function(k){
@@ -665,8 +699,10 @@ function render(){
    (has?'<span class="tab-dot"></span>':"")+'</button>'}).join("")+'</nav>';
 
  h+='<h2 class="daytitle">'+esc(day.title)+'</h2>';
+ h+='<div class="ordbar"><button class="ordbtn" data-a="ordopen">Reihenfolge</button>'+
+  (orderChanged(day,s)?'<span class="ordnote">abweichend vom Plan</span>':"")+'</div>';
 
- day.items.forEach(function(e,i){
+ itemsOf(day,s).forEach(function(e,i){
   var sets=effSets(e.sets,dl),logged=s.entries[e.id]||[],last=lastTime(e);
   var d=ui.drafts[e.id]||{},rec=recommend(e,last,dl),v=verdict(e,sets,logged,(s.rpe||{})[e.id]);
   var recNum=rec&&rec.kg!=="—"?num(rec.kg.replace(" kg","")):null;
@@ -830,6 +866,24 @@ function openSheet(kind){
    'Einheit. Ihre Gewichte werden getrennt von der geplanten Übung geführt — beim nächsten Mal '+
    'siehst du hier die Werte der Alternative, nicht die der Originalübung.</p></div></div>';
   host.innerHTML=h;return}
+ if(kind==="order"){
+  var ow=state.currentWeek,od=PLAN[blockOf(ow)].days[ui.day-1],OS=sess();
+  h='<div class="sheet" data-a="closesheet"><div class="sheet-in" data-stop="1">'+
+   '<div class="eyebrow">Reihenfolge · Tag '+ui.day+'</div>'+
+   '<div class="ordlist" id="ordlist">'+itemsOf(od,OS).map(function(e,i){
+    var al=(OS.alt||{})[e.id]||"";
+    return '<div class="ordrow" data-id="'+e.id+'">'+
+     '<span class="ordn">'+String(i+1).padStart(2,"0")+'</span>'+
+     '<span class="ordnm">'+esc(al||e.name)+'</span>'+
+     '<span class="ordgrip">\u2261</span></div>'}).join("")+'</div>'+
+   '<div class="btnrow" style="margin-top:10px">'+
+   (orderChanged(od,OS)?'<button class="ghost" data-a="ordreset">Plan-Reihenfolge</button>':"")+
+   '<button class="ghost" data-a="closesheet">Fertig</button></div>'+
+   '<p class="help" style="margin-top:12px;font-size:12px">Zeile greifen und verschieben. '+
+   'Gilt nur für diese Einheit. Eingetragene Sätze und Empfehlungen bleiben an ihrer Übung — '+
+   'nur die Anzeige folgt dir. Im Export steht dann die Reihenfolge, in der du wirklich '+
+   'trainiert hast.</p></div></div>';
+  host.innerHTML=h;return}
  if(kind==="sync"){
   h='<div class="sheet" data-a="closesheet"><div class="sheet-in" data-stop="1">'+
    '<div class="eyebrow">Synchronisation</div>'+
@@ -929,6 +983,9 @@ document.addEventListener("click",function(ev){
   document.getElementById("sheethost").innerHTML="";
   render();return}
 
+ if(a==="ordopen"){openSheet("order");return}
+ if(a==="ordreset"){patchSession({order:null});render();openSheet("order");return}
+
  if(a==="export"){openSheet("export");return}
  if(a==="import"){openSheet("import");return}
  if(a==="sync-cfg"){openSheet("sync");return}
@@ -991,6 +1048,49 @@ document.addEventListener("input",function(ev){
   saveLocal();scheduleSync();return}
  var f=el.getAttribute("data-f"),id=el.getAttribute("data-e");
  if((f==="w"||f==="r")&&id){ui.drafts[id]=ui.drafts[id]||{};ui.drafts[id][f]=el.value}});
+
+/* ================= Reihenfolge ziehen =================
+   Pointer-Events statt HTML5-Drag: auf iOS Safari funktioniert nur das.
+   Die Zeilen sind alle gleich hoch, deshalb reicht Weg/Zeilenhoehe fuer
+   die Zielposition - kein Messen von Rechtecken waehrend des Ziehens. */
+var drag=null;
+document.addEventListener("pointerdown",function(ev){
+ var row=ev.target.closest(".ordrow");if(!row||drag)return;
+ var list=row.parentNode,rows=[].slice.call(list.children);
+ if(rows.length<2)return;
+ var step=rows[1].getBoundingClientRect().top-rows[0].getBoundingClientRect().top;
+ drag={row:row,rows:rows,from:rows.indexOf(row),to:rows.indexOf(row),
+  y0:ev.clientY,step:step,pid:ev.pointerId,live:false};
+ try{row.setPointerCapture(ev.pointerId)}catch(e){}});
+
+document.addEventListener("pointermove",function(ev){
+ if(!drag||ev.pointerId!==drag.pid)return;
+ var dy=ev.clientY-drag.y0,last=drag.rows.length-1;
+ /* Erst ab 4 px ist es ein Ziehen. Sonst flackert jeder Fingertipp. */
+ if(!drag.live){if(Math.abs(dy)<4)return;drag.live=true;drag.row.classList.add("lift")}
+ var to=Math.max(0,Math.min(last,drag.from+Math.round(dy/drag.step)));
+ drag.to=to;
+ drag.row.style.transform="translateY("+dy+"px)";
+ drag.rows.forEach(function(r,i){
+  if(r===drag.row)return;
+  var sh=0;
+  if(to>drag.from&&i>drag.from&&i<=to)sh=-drag.step;
+  else if(to<drag.from&&i>=to&&i<drag.from)sh=drag.step;
+  r.style.transform=sh?"translateY("+sh+"px)":""});
+ ev.preventDefault()},{passive:false});
+
+function dragEnd(){
+ if(!drag)return;
+ var d=drag;drag=null;
+ d.rows.forEach(function(r){r.style.transform="";r.classList.remove("lift")});
+ /* Nichts verschoben: die Zeilen stehen schon richtig, kein Neuaufbau.
+    Ein openSheet() hier hat den Schliessen-Tipp verschluckt. */
+ if(d.to===d.from)return;
+ var ids=d.rows.map(function(r){return r.getAttribute("data-id")});
+ ids.splice(d.to,0,ids.splice(d.from,1)[0]);
+ patchSession({order:ids});render();openSheet("order")}
+document.addEventListener("pointerup",dragEnd);
+document.addEventListener("pointercancel",dragEnd);
 
 /* ================= Start ================= */
 loadLocal();
