@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T10:28:48.367Z",
+ "updated": "2026-12-11T10:28:56.752Z",
  "currentWeek": 49,
  "sessions": {
   "32:2": {
@@ -6055,9 +6055,7 @@
     "n1": 8,
     "n2": 8
    },
-   "alt": {
-    "n3": "Machine Chest Press"
-   },
+   "alt": {},
    "note": "",
    "back": "",
    "date": "2026-12-11"
