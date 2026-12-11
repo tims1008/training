@@ -201,7 +201,10 @@ body{margin:0;background:var(--iron);color:var(--chalk);font-family:var(--body);
 /* ================= Plandaten ================= */
 function ex(id,move,name,sets,low,high,rpe,opts){opts=opts||{};
  return {id:id,move:move,name:name,sets:sets,low:low,high:high,rpe:rpe,
-  unit:opts.unit||"kg",repText:opts.repText||null,cue:opts.cue||null};}
+  unit:opts.unit||"kg",repText:opts.repText||null,cue:opts.cue||null,
+  /* start/staleAfter: Uebung kommt nach langer Pause zurueck. Der alte Wert
+     bleibt als Historie sichtbar, steuert aber die Empfehlung nicht mehr. */
+  start:opts.start||null,staleAfter:opts.staleAfter||null};}
 
 var PLAN={
 1:{label:"Rückenbreite + Glutes",weeks:[31,32,33,34,35,36],days:[
@@ -299,7 +302,7 @@ var PLAN={
  {short:"Drücken",title:"Brust, Schulter, Trizeps",items:[
   ex("n1","ohp-db","Kurzhantel-Schulterdrücken sitzend",3,6,10,"8",{cue:"Bleibt die erste Übung des Tages, vor dem Chest Press. Zieht die linke Schulter, Gewicht runter und in die Notiz — nicht durchbeißen."}),
   ex("n2","chestpress","Machine Chest Press",3,8,12,"8"),
-  ex("n3","pecdeck","Pec Deck oder Cable Fly",3,10,15,"8",{cue:"Neu im Block. Die App zeigt als letzten Wert 53 kg aus dem September — nach drei Monaten Pause zu viel. Erste Einheit ist ein Einstellversuch: Start 45 kg, bei 15 lockeren Wiederholungen direkt in derselben Einheit auf 50 und das in die Notiz."}),
+  ex("n3","pecdeck","Pec Deck oder Cable Fly",3,10,15,"8",{start:45,staleAfter:6,cue:"Neu im Block. Die 53 kg aus W35 stehen weiter als Historie da, steuern die Empfehlung aber nicht mehr — drei Monate Pause schreibt man nicht fort. Start 45 kg, bei 15 lockeren Wiederholungen in derselben Einheit auf 50 und das in die Notiz."}),
   ex("n4","pushdown","Triceps Pushdown",3,10,15,"8"),
   ex("n5","latraise","Seitheben (Kurzhantel oder Maschine)",3,10,13,"8",{cue:"Schwerer Slot, der leichte steht auf Tag 4. Start bei 14 kg: 12 kg standen sechs Einheiten lang bei 39–42 Wiederholungen. Die Spanne ist hier 10–13 statt 12–15, weil eine Isolationsübung bei +2 kg rund 20 % der Wiederholungen kostet — mit der alten Spanne läge jeder Satz unter dem Ziel und die App würde das Gewicht sofort wieder zurücknehmen."})]},
  {short:"Ziehen",title:"Rücken, Bizeps, Rear Delts",items:[
@@ -311,7 +314,7 @@ var PLAN={
   ex("o6","incl-curl","Incline Dumbbell Curl",3,8,12,"8",{cue:"Arme gerade hängen lassen, nicht leicht angewinkelt."})]},
  {short:"Brust 2",title:"Brust, Schulter, Arme, Rear Delts",items:[
   ex("p1","chestpress","Machine Chest Press",3,8,12,"8",{cue:"Steht jetzt vorne statt am Ende. Genau das hat am 5. Dezember den Unterschied gemacht."}),
-  ex("p2","pecdeck","Pec Deck oder Cable Fly",3,10,15,"8"),
+  ex("p2","pecdeck","Pec Deck oder Cable Fly",3,10,15,"8",{start:45,staleAfter:6}),
   ex("p3","latraise-light","Seitheben, leichter Slot",3,15,20,"8",{cue:"Start bei 10 kg — keine Historie, weil der Slot neu ist. Bewusst leichter als an Tag 2, dafür hohe Wiederholungen: längere Spannungszeit statt mehr Last."}),
   ex("p4","rear-fly","Rear Delt Fly, Brust an Schrägbank",3,12,15,"8",{cue:"Start bei 6 kg, nicht 5 — die App schlägt halten vor, weil in W48 eine Wiederholung zu 15/15/15 fehlte. Der Rundlauf nach unten ist trotzdem abgeschlossen: 6 kg brachten 35 Wdh, 5 kg jetzt 44–45. Tonnagegleichstand wäre 13/12/12. Ausführung: Bauch auf einer 30–45°-Schrägbank, Brust liegt auf, Arme hängen lassen, Ellenbogen leicht gebeugt, seitlich nach oben führen. Kein Schwung, Daumen nach unten."}),
   ex("p5","cable-curl","Cable Curl",2,8,12,"8"),
@@ -417,9 +420,12 @@ function verdict(e,sets,logged,rpe){
   text:d.why+tail+". Nächstes Mal "+stepTxt(capSteps(d.steps,incFor(e),base),incFor(e))+"."}}
 
 function recommend(e,last,dl){
- if(!last||!last.sets.length)return{kg:"—",
-  text:"Noch kein Wert hinterlegt. Aufwärmen, dann ein Gewicht wählen, bei dem "+e.low+
-   " Wiederholungen mit 2–3 im Tank gehen."};
+ if(last&&e.staleAfter&&(state.currentWeek-last.week)>e.staleAfter)last=null;
+ if(!last||!last.sets.length){
+  if(e.start)return{kg:fmt(e.start)+" kg",text:"Einstellversuch nach langer Pause. Der alte Wert ist zu alt, um ihn fortzuschreiben. Hier anfangen, bei "+e.high+" lockeren Wiederholungen in derselben Einheit hoch und in die Notiz schreiben."};
+  return{kg:"—",
+   text:"Noch kein Wert hinterlegt. Aufwärmen, dann ein Gewicht wählen, bei dem "+e.low+
+    " Wiederholungen mit 2–3 im Tank gehen."};}
  var base=working(last.sets);if(base===null)return null;
  var reps=last.sets.filter(function(s){return s.w===base}).map(function(s){return s.r});
  if(!reps.length)return null;
