@@ -164,6 +164,9 @@ body{margin:0;background:var(--iron);color:var(--chalk);font-family:var(--body);
  font-family:var(--disp);font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase;
  color:var(--chalk);cursor:pointer}
 
+/* Solange die Leiste steht, braucht die Seite unten Platz - sonst liegt
+   sie ueber den Eingabefeldern der letzten Uebung und schluckt die Tipps. */
+body.timer-on .wrap{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
 .timer{position:fixed;left:0;right:0;bottom:0;background:var(--cast);border-top:1px solid var(--rule);
  box-shadow:0 -2px 12px rgba(25,29,35,.09);z-index:30;padding-bottom:env(safe-area-inset-bottom)}
 .timer-bar{position:absolute;top:0;left:0;height:2px;background:var(--brass)}
@@ -459,7 +462,7 @@ var LS_DATA="s3n-training-v1",LS_GIST="s3n-sync-v2";
 var state={currentWeek:32,sessions:{}};
 var gist={token:"",owner:"",repo:"",sha:""};
 var ui={day:1,drafts:{},cue:null,altFor:null,sheet:null,sync:{s:"idle",msg:"Nicht verbunden"}};
-var timer=null,tick=null,buzzed=false,dirty=false;
+var timer=null,tick=null,buzzed=false,dirty=false,timerSig="";
 
 function loadLocal(){
  try{var r=localStorage.getItem(LS_DATA);if(r)state=Object.assign(state,JSON.parse(r))}catch(e){}
@@ -564,7 +567,10 @@ function parseExport(text){
  lines.forEach(function(ln){
   var h=ln.trim().match(headRe);
   if(h){var w=+h[1],d=+h[2];
-   if(w<31||w>48||d<1||d>4){cur=null;return}
+   /* Grenzen aus PLAN ableiten, nicht hart eintragen. Eine 48 an dieser
+      Stelle hat W49 beim Einlesen stillschweigend verschluckt. */
+   var bl=PLAN[blockOf(w)];
+   if(w<MINW||w>MAXW||d<1||!bl||d>bl.days.length){cur=null;return}
    key=w+":"+d;var dm=ln.match(/\[(\d{4}-\d{2}-\d{2})\]/);
    cur={entries:{},rpe:{},alt:{},note:"",back:"",date:dm?dm[1]:""};sessions[key]=cur;return}
   if(!cur||!key)return;
@@ -800,23 +806,34 @@ function paintSync(){
 /* ================= Timer ================= */
 function paintTimer(){
  var host=document.getElementById("timerhost");
- if(!timer){host.innerHTML="";return}
+ if(!timer){if(timerSig){host.innerHTML="";timerSig="";
+  document.body.classList.remove("timer-on")}return}
  var left=Math.max(0,(timer.until-Date.now())/1000),done=left<=0;
  /* navigator.vibrate existiert in Safari auf dem iPhone nicht und wird dort
     auch nicht kommen - WebKit lehnt die Vibration API ab. Die Zeile wirkt
     nur auf Android. Ein Ton statt dessen wurde gebaut und wieder entfernt:
     er haette die laufende Musik fuer die Dauer der Pause pausiert. */
  if(done&&!buzzed){buzzed=true;try{if(navigator.vibrate)navigator.vibrate([120,80,120])}catch(e){}}
- host.innerHTML='<div class="timer'+(done?" done":"")+'">'+
-  '<div class="timer-bar" style="width:'+Math.min(100,(1-left/timer.total)*100)+'%"></div>'+
-  '<div class="timer-in"><div class="timer-t">'+(done?"Los":mmss(left))+'</div>'+
-  '<div class="timer-l">'+(done?"Nächster Satz — ":"Pause · ")+esc(timer.name)+'</div>'+
-  (done?"":'<button class="timer-b" data-a="t+30">+30 s</button>')+
-  '<button class="timer-b" data-a="tskip">'+(done?"Ok":"Skip")+'</button></div></div>'}
+ /* Nur neu bauen, wenn sich wirklich etwas an der Struktur aendert. Ein
+    innerHTML viermal pro Sekunde ersetzt die Knoepfe zwischen Fingerdruck
+    und Klick - der Tipp geht dann ins Leere. */
+ var sig=timer.name+"|"+(done?"1":"0");
+ if(sig!==timerSig){
+  timerSig=sig;
+  host.innerHTML='<div class="timer'+(done?" done":"")+'">'+
+   '<div class="timer-bar" id="tmbar"></div>'+
+   '<div class="timer-in"><div class="timer-t" id="tmnum"></div>'+
+   '<div class="timer-l">'+(done?"Nächster Satz — ":"Pause · ")+esc(timer.name)+'</div>'+
+   (done?"":'<button class="timer-b" data-a="t+30">+30 s</button>')+
+   '<button class="timer-b" data-a="tskip">'+(done?"Ok":"Skip")+'</button></div></div>';
+  document.body.classList.add("timer-on")}
+ var tn=document.getElementById("tmnum"),tb=document.getElementById("tmbar");
+ if(tn)tn.textContent=done?"Los":mmss(left);
+ if(tb)tb.style.width=Math.min(100,(1-left/timer.total)*100)+"%"}
 
 function startTimer(e){
  var sec=restFor(e);buzzed=false;
- timer={until:Date.now()+sec*1000,total:sec,name:e.name};
+ timer={until:Date.now()+sec*1000,total:sec,name:e.name};timerSig="";
  clearInterval(tick);tick=setInterval(paintTimer,250);paintTimer()}
 
 /* ================= Sheets ================= */
