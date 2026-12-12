@@ -327,7 +327,7 @@ var PLAN={
  {short:"Ziehen",title:"Rücken, Bizeps, Rear Delts",items:[
   ex("o1","lat-neutral","Lat Pulldown, neutraler Griff",3,8,12,"8"),
   ex("o2","row-cs","Chest-Supported Row",3,8,12,"8",{cue:"Zug aus dem Ellenbogen. Oberkörper bleibt am Polster, kein Nachschwingen."}),
-  ex("o3","row-single","Einarmiges Kabelrudern",2,10,12,"8",{cue:"Neu im Block. Ergänzt den Chest-Supported Row um eine einseitige Variante."}),
+  ex("o3","row-single","Einarmiges Kabelrudern",2,10,15,"8",{cue:"Spanne absichtlich breit: die Station geht nur in 5-kg-Schritten, von 20 auf 25 sind das 25 Prozent auf einmal. Die 8-Prozent-Deckelung kann daran nichts ändern, weil es keinen kleineren Schritt gibt. Also erst 15/15 bei 20 kg füllen, dann springen — und bei 25 mit einer tiefen Landung rechnen."}),
   ex("o4","sapd","Straight-Arm Pulldown",2,12,15,"8"),
   ex("o5","facepull","Face Pull",2,12,15,"8"),
   ex("o6","incl-curl","Incline Dumbbell Curl",3,8,12,"8",{cue:"Arme gerade hängen lassen, nicht leicht angewinkelt."})]},
@@ -370,7 +370,7 @@ var REST={legpress:180,hipthrust:150,"lat-wide":150,"lat-neutral":150,chestpress
  "row-cs":120,"legcurl-lying":90,"row-single":90,"incl-curl":90,legcurl:90,pecdeck:75,legext:75,calf:75,pullover:75,
  pushdown:75,"oh-tri":75,"oh-tri-db":75,"rope-pd":75,"curl-mach":75,"cable-curl":75,preacher:75,hammer:75,
  latraise:60,"latraise-light":60,"rear-fly":60,reardelt:60,facepull:60,sapd:60,abduction:60};
-var INC={legpress:5,hipthrust:2.5,"lat-wide":5,"lat-neutral":5,"row-cs":5,chestpress:2.5,pecdeck:5,
+var INC={legpress:5,hipthrust:2.5,"lat-wide":5,"lat-neutral":5,"row-cs":2,"row-single":5,chestpress:2.5,pecdeck:5,
  abduction:5,calf:5,"incl-curl":2,hammer:2,"ohp-db":2,"rear-fly":1,latraise:2,"latraise-light":2};
 function restFor(e){return REST[e.move]||90}
 function incFor(e){return INC[e.move]||2.5}
