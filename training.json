@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T07:34:15.391Z",
+ "updated": "2026-12-12T07:37:31.274Z",
  "currentWeek": 49,
  "sessions": {
   "32:2": {
@@ -6173,6 +6173,10 @@
      {
       "w": 12,
       "r": 9
+     },
+     {
+      "w": 12,
+      "r": 9
      }
     ]
    },
@@ -6181,7 +6185,8 @@
     "o2": 8,
     "o3": 8,
     "o4": 8,
-    "o5": 8
+    "o5": 8,
+    "o6": 8
    },
    "alt": {},
    "note": "Beim kabelrudern nur 5er schritte möglich, daher 20kg",
