@@ -334,8 +334,8 @@ var PLAN={
  {short:"Brust 2",title:"Brust, Schulter, Arme, Rear Delts",items:[
   ex("p1","chestpress","Machine Chest Press",3,8,12,"8",{cue:"Steht jetzt vorne statt am Ende. Genau das hat am 5. Dezember den Unterschied gemacht."}),
   ex("p2","pecdeck","Pec Deck oder Cable Fly",3,10,15,"8",{start:45,staleAfter:6}),
-  ex("p3","latraise-light","Seitheben, leichter Slot",3,15,20,"8",{cue:"Start bei 10 kg — keine Historie, weil der Slot neu ist. Bewusst leichter als an Tag 2, dafür hohe Wiederholungen: längere Spannungszeit statt mehr Last."}),
-  ex("p4","rear-fly","Rear Delt Fly, Brust an Schrägbank",3,12,15,"8",{cue:"Start bei 6 kg, nicht 5 — die App schlägt halten vor, weil in W48 eine Wiederholung zu 15/15/15 fehlte. Der Rundlauf nach unten ist trotzdem abgeschlossen: 6 kg brachten 35 Wdh, 5 kg jetzt 44–45. Tonnagegleichstand wäre 13/12/12. Ausführung: Bauch auf einer 30–45°-Schrägbank, Brust liegt auf, Arme hängen lassen, Ellenbogen leicht gebeugt, seitlich nach oben führen. Kein Schwung, Daumen nach unten."}),
+  ex("p3","latraise-light","Seitheben, leichter Slot",3,15,20,"8",{start:10,cue:"Start bei 10 kg — keine Historie, weil der Slot neu ist. Bewusst leichter als an Tag 2, dafür hohe Wiederholungen: längere Spannungszeit statt mehr Last."}),
+  ex("p4","rear-fly","Rear Delt Fly, Brust an Schrägbank",3,10,15,"8",{cue:"Spanne 10–15 statt 12–15: von 5 auf 6 kg sind 20 Prozent, und kleinere Hanteln gibt es nicht. Mit der alten Spanne läge die erwartete Landung unter dem Ziel und die App nähme die Steigerung sofort zurück. Start bei 6 kg, nicht 5 — die App schlägt halten vor, weil in W48 eine Wiederholung zu 15/15/15 fehlte. Der Rundlauf nach unten ist trotzdem abgeschlossen: 6 kg brachten 35 Wdh, 5 kg jetzt 44–45. Tonnagegleichstand wäre 13/12/12. Ausführung: Bauch auf einer 30–45°-Schrägbank, Brust liegt auf, Arme hängen lassen, Ellenbogen leicht gebeugt, seitlich nach oben führen. Kein Schwung, Daumen nach unten."}),
   ex("p5","cable-curl","Cable Curl",2,8,12,"8"),
   ex("p6","oh-tri","Überkopf-Trizepsstrecken am Kabel",3,10,12,"8")]}]}
 };
@@ -439,9 +439,13 @@ function verdict(e,sets,logged,rpe){
   text:d.why+tail+". Nächstes Mal "+stepTxt(capSteps(d.steps,incFor(e),base),incFor(e))+"."}}
 
 function recommend(e,last,dl){
- if(last&&e.staleAfter&&(state.currentWeek-last.week)>e.staleAfter)last=null;
+ var stale=false;
+ if(last&&e.staleAfter&&(state.currentWeek-last.week)>e.staleAfter){last=null;stale=true}
  if(!last||!last.sets.length){
-  if(e.start)return{kg:fmt(e.start)+" kg",text:"Einstellversuch nach langer Pause. Der alte Wert ist zu alt, um ihn fortzuschreiben. Hier anfangen, bei "+e.high+" lockeren Wiederholungen in derselben Einheit hoch und in die Notiz schreiben."};
+  if(e.start)return{kg:fmt(e.start)+" kg",text:(stale?
+   "Einstellversuch nach langer Pause. Der alte Wert ist zu alt, um ihn fortzuschreiben. ":
+   "Neuer Slot, noch kein eigener Wert. ")+
+   "Hier anfangen, bei "+e.high+" lockeren Wiederholungen in derselben Einheit hoch und in die Notiz schreiben."};
   return{kg:"—",
    text:"Noch kein Wert hinterlegt. Aufwärmen, dann ein Gewicht wählen, bei dem "+e.low+
     " Wiederholungen mit 2–3 im Tank gehen."};}
