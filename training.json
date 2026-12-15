@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T11:16:14.490Z",
+ "updated": "2026-12-15T11:16:36.350Z",
  "currentWeek": 50,
  "sessions": {
   "32:2": {
@@ -6350,9 +6350,7 @@
     "m2": 8,
     "m5": 8
    },
-   "alt": {
-    "m3": "Glute-Kickback Maschine"
-   },
+   "alt": {},
    "note": "",
    "back": "",
    "date": "2026-12-15",
