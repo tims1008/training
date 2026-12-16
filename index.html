@@ -230,7 +230,7 @@ body.timer-on .wrap{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
    erneuert ihn zugleich, sodass ein normales location.reload() danach die
    neue Fassung bekommt. BUILD setzt bump.py aus dem Dateiinhalt, damit
    das Hochzaehlen nicht vergessen werden kann. */
-var BUILD="9c0b90fb4c";
+var BUILD="81c34f1e36";
 var updReady=false;
 function paintUpd(){var h=document.getElementById("updhost");if(!h)return;
  h.innerHTML=updReady?'<div class="upd" data-a="doupd">Neue Version · tippen zum Laden</div>':""}
@@ -964,7 +964,9 @@ function openSheet(kind){
    '<button class="ghost" data-a="closesheet">Schließen</button></div>'+
    '<p class="help" style="margin-top:12px;font-size:12px">Der Token bleibt nur auf diesem Gerät '+
    'und wird nie mit hochgeladen. Nach dem Hochladen dauert es etwa eine Minute, bis die Adresse '+
-   'oben die neuen Daten zeigt.</p></div></div>';
+   'oben die neuen Daten zeigt.</p>'+
+   '<p class="help" style="margin-top:8px;font-size:11px;font-family:var(--mono)">Version '+
+   esc(BUILD)+'</p></div></div>';
   host.innerHTML=h;return}
  host.innerHTML=""}
 
