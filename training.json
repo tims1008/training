@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T09:04:51.438Z",
+ "updated": "2026-12-16T09:05:32.698Z",
  "currentWeek": 50,
  "sessions": {
   "32:2": {
@@ -6443,6 +6443,10 @@
      {
       "w": 14,
       "r": 8
+     },
+     {
+      "w": 14,
+      "r": 8
      }
     ]
    },
@@ -6450,7 +6454,8 @@
     "n1": 8,
     "n2": 8,
     "n3": 8,
-    "n4": 8
+    "n4": 8,
+    "n5": 8
    },
    "alt": {},
    "note": "Körper heute gefühlt schwach. Fast überall weniger Wiederholungen oder gerade so geschafft. Vorletzter Trainingstag, bevor wir mit dem Auto von Spanien nach Deutschland fahren und ich vermutlich erst Montag oder Dienstag trainieren kann.",
