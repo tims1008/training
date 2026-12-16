@@ -190,6 +190,10 @@ body.timer-on .wrap{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
  color:var(--dim);margin-top:8px;display:block}
 .sheet-in input{width:100%;height:42px;padding:0 10px;margin-top:4px;background:var(--iron);
  border:1px solid var(--rule);border-radius:2px;color:var(--chalk);font-family:var(--mono);font-size:13px}
+.upd{position:fixed;left:0;right:0;top:0;z-index:40;padding:11px 14px;
+ padding-top:calc(11px + env(safe-area-inset-top));
+ background:var(--cobalt);color:#fff;font-family:var(--mono);font-size:11px;
+ letter-spacing:.08em;text-transform:uppercase;text-align:center;cursor:pointer}
 .ordbar{display:flex;align-items:center;gap:10px;margin:-4px 0 14px}
 .ordbtn{background:none;border:1px solid var(--rule);border-radius:2px;padding:7px 10px;
  font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
@@ -213,9 +217,33 @@ body.timer-on .wrap{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
 <div class="wrap" id="app"></div>
 <div id="timerhost"></div>
 <div id="sheethost"></div>
+<div id="updhost"></div>
 
 <script>
 "use strict";
+
+/* ================= Selbstaktualisierung =================
+   In der Home-Screen-App gibt es weder Adresszeile noch Neu-laden-Knopf.
+   Ohne das hier bleibt nur, die App nach jeder Aenderung neu aus Safari
+   auf den Startbildschirm zu legen. Die Seite holt sich stattdessen ihre
+   eigene Quelle mit cache:"reload" - das umgeht den Zwischenspeicher und
+   erneuert ihn zugleich, sodass ein normales location.reload() danach die
+   neue Fassung bekommt. BUILD setzt bump.py aus dem Dateiinhalt, damit
+   das Hochzaehlen nicht vergessen werden kann. */
+var BUILD="9c0b90fb4c";
+var updReady=false;
+function paintUpd(){var h=document.getElementById("updhost");if(!h)return;
+ h.innerHTML=updReady?'<div class="upd" data-a="doupd">Neue Version · tippen zum Laden</div>':""}
+function checkUpd(){
+ if(updReady||navigator.onLine===false)return;
+ fetch(location.href.split("#")[0].split("?")[0],{cache:"reload"})
+  .then(function(r){return r.ok?r.text():Promise.reject()})
+  .then(function(t){var m=t.match(/var BUILD="([^"]+)"/);
+   if(m&&m[1]!==BUILD){updReady=true;paintUpd()}})
+  .catch(function(){})}
+document.addEventListener("visibilitychange",function(){
+ if(document.visibilityState==="visible")checkUpd()});
+
 
 /* ================= Plandaten ================= */
 function ex(id,move,name,sets,low,high,rpe,opts){opts=opts||{};
@@ -1061,6 +1089,7 @@ document.addEventListener("click",function(ev){
    state.sessions={};saveLocal();scheduleSync();ui.drafts={};render()}return}
 
  if(a==="t+30"){if(timer){timer.until+=30000;timer.total+=30;paintTimer()}return}
+ if(a==="doupd"){location.reload();return}
  if(a==="tskip"){timer=null;clearInterval(tick);paintTimer();return}
 });
 
@@ -1129,6 +1158,7 @@ try{localStorage.setItem("s3n-probe","1");localStorage.removeItem("s3n-probe");
  setSync("idle",ready()?"Verbunden":"Speicher aktiv · Sync nicht eingerichtet")}
 catch(e){setSync("err","Kein lokaler Speicher — bitte nicht im privaten Modus öffnen")}
 render();
+checkUpd();
 if(ready())pullGist();
 </script>
 </body>
