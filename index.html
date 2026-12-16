@@ -676,7 +676,12 @@ function lastTime(e){
    /* Nur vergleichen, was dieselbe Uebung war: Plan mit Plan,
       Alternative mit derselben Alternative. */
    if(((S.alt||{})[it.id]||"")!==cur)return;
-   if(!best||w>best.week)best={week:w,sets:sets,rpe:(S.rpe||{})[it.id]}})});
+   /* Woche UND Tag vergleichen. Steht eine Uebung zweimal in derselben
+      Woche - Chest Press und Pec Deck stehen in Block 4 an Tag 2 und
+      Tag 4 - gewann sonst der zuerst gefundene Eintrag, und das war
+      nicht der juengere. */
+   if(!best||w>best.week||(w===best.week&&d>best.day))
+    best={week:w,day:d,sets:sets,rpe:(S.rpe||{})[it.id]}})});
  return best}
 
 /* ================= Rendern ================= */
@@ -727,7 +732,8 @@ function render(){
    '<span class="name">'+esc(e.name)+(alt?'<span class="altbadge">ersetzt</span>':"")+'</span>'+
    '<span class="target">'+esc(targetLine(e,sets))+'</span></div>';
   if(alt)h+='<div class="altname">→ '+esc(alt)+'</div>';
-  if(last)h+='<div class="last">Letztes Mal (W'+last.week+'): '+
+  if(last)h+='<div class="last">Letztes Mal (W'+last.week+
+   (last.day&&last.day!==ui.day?" Tag "+last.day:"")+'): '+
    last.sets.map(function(x){return x.w===null?String(x.r):fmt(x.w)+"×"+x.r}).join("  ")+
    (last.rpe?"  · RPE "+last.rpe:"")+'</div>';
   if(e.cue&&!alt)h+= ui.cue===e.id?'<div class="cue">'+esc(e.cue)+'</div>':
