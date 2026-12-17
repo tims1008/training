@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T09:38:32.909Z",
+ "updated": "2026-12-17T11:04:04.988Z",
  "currentWeek": 50,
  "sessions": {
   "32:2": {
@@ -6454,6 +6454,21 @@
    "note": "Körper heute gefühlt schwach. Fast überall weniger Wiederholungen oder gerade so geschafft. Vorletzter Trainingstag, bevor wir mit dem Auto von Spanien nach Deutschland fahren und ich vermutlich erst Montag oder Dienstag trainieren kann.",
    "back": "",
    "date": "2026-12-16"
+  },
+  "50:3": {
+   "entries": {
+    "o1": [
+     {
+      "w": 60,
+      "r": 12
+     }
+    ]
+   },
+   "rpe": {},
+   "alt": {},
+   "note": "",
+   "back": "",
+   "date": "2026-12-17"
   }
  }
 }
