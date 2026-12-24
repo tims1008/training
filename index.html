@@ -242,7 +242,7 @@ body.timer-on .wrap{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
    erneuert ihn zugleich, sodass ein normales location.reload() danach die
    neue Fassung bekommt. BUILD setzt bump.py aus dem Dateiinhalt, damit
    das Hochzaehlen nicht vergessen werden kann. */
-var BUILD="3f6707745b";
+var BUILD="7a014dbda7";
 var updReady=false;
 function paintUpd(){var h=document.getElementById("updhost");if(!h)return;
  h.innerHTML=updReady?'<div class="upd" data-a="doupd">Neue Version · tippen zum Laden</div>':""}
@@ -363,10 +363,10 @@ var PLAN={
   ex("m5","legext","Beinstrecker",2,10,15,"8")]},
  {short:"Drücken",title:"Brust, Schulter, Trizeps",items:[
   ex("n1","ohp-db","Kurzhantel-Schulterdrücken sitzend",3,6,10,"8",{cue:"Bleibt die erste Übung des Tages, vor dem Chest Press. Zieht die linke Schulter, Gewicht runter und in die Notiz — nicht durchbeißen."}),
-  ex("n5","latraise","Seitheben (Kurzhantel oder Maschine)",3,10,13,"8",{cue:"Steht ab W51 an zweiter Stelle statt am Ende. An Platz 5, nach neun Drucksätzen, kam es zweimal nicht über 10/9/9 und 10/8/8. Seitheben kostet die Brustpresse fast nichts, umgekehrt offenbar viel. Schwerer Slot, der leichte steht auf Tag 4. Start bei 14 kg: 12 kg standen sechs Einheiten lang bei 39–42 Wiederholungen. Die Spanne ist hier 10–13 statt 12–15, weil eine Isolationsübung bei +2 kg rund 20 % der Wiederholungen kostet — mit der alten Spanne läge jeder Satz unter dem Ziel und die App würde das Gewicht sofort wieder zurücknehmen."}),
   ex("n2","chestpress","Machine Chest Press",3,8,12,"8"),
   ex("n3","pecdeck","Pec Deck oder Cable Fly",3,10,15,"8",{start:45,staleAfter:6,cue:"Neu im Block. Die 53 kg aus W35 stehen weiter als Historie da, steuern die Empfehlung aber nicht mehr — drei Monate Pause schreibt man nicht fort. Start 45 kg, bei 15 lockeren Wiederholungen in derselben Einheit auf 50 und das in die Notiz."}),
-  ex("n4","pushdown","Triceps Pushdown",3,10,15,"8",{start:25,staleAfter:0,cue:"25 kg, nicht 22,5 — auch wenn die App etwas anderes vorschlägt. Satz 1 stand seit W45 jede Woche auf 15, der Decke der Spanne; die Regel kann dort nie greifen. Und 25 ist kein neues Gewicht: Bis W48 hast du es auf dem alten Tag 4 jede Woche gemacht, 12/10/10. Seit der Slot nur noch einmal pro Woche kommt, gibt es keinen Grund für das leichtere von zwei Arbeitsgewichten."})]},
+  ex("n4","pushdown","Triceps Pushdown",3,10,15,"8",{cue:"25 kg sind seit W51 das Arbeitsgewicht. Bei 22,5 stand Satz 1 sechs Einheiten lang an der Decke der Spanne — dort konnte die Regel nie greifen."}),
+  ex("n5","latraise","Seitheben (Kurzhantel oder Maschine)",3,13,16,"8",{start:12,staleAfter:0,cue:"Zurück auf 12 kg mit Spanne 13–16. Drei Einheiten bei 14 kg ergaben 28, 26 und 27 Wiederholungen — flach, und in der Tonnage unter den 12 kg (492 gegen 378). Die Kurzhanteln springen in 2-kg-Schritten, das sind 17 Prozent; dazwischen gibt es nichts. Also auffüllen bis 16/16/16, dann zurück auf 14. Falls die Maschine feinere Stufen hat, ist sie hier die bessere Wahl."})]},
  {short:"Ziehen",title:"Rücken, Bizeps, Rear Delts",items:[
   ex("o1","lat-neutral","Lat Pulldown, neutraler Griff",3,8,12,"8"),
   ex("o2","row-cs","Chest-Supported Row",3,8,12,"8",{cue:"Zug aus dem Ellenbogen. Oberkörper bleibt am Polster, kein Nachschwingen."}),
