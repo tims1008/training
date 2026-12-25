@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T11:23:11.362Z",
+ "updated": "2026-12-25T11:24:25.613Z",
  "currentWeek": 51,
  "sessions": {
   "32:2": {
@@ -6859,6 +6859,10 @@
      {
       "w": 28.75,
       "r": 12
+     },
+     {
+      "w": 28.75,
+      "r": 12
      }
     ]
    },
@@ -6866,7 +6870,8 @@
     "o1": 8,
     "o2": 8,
     "o3": 8,
-    "o4": 8
+    "o4": 8,
+    "o5": 8
    },
    "alt": {},
    "note": "Face pull wegen anderem fitnessstudio nur auf 28,75 möglich",
