@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T09:40:43.376Z",
+ "updated": "2027-01-02T09:42:49.305Z",
  "currentWeek": 53,
  "sessions": {
   "32:2": {
@@ -6999,10 +6999,16 @@
      {
       "w": 36,
       "r": 11
+     },
+     {
+      "w": 36,
+      "r": 10
      }
     ]
    },
-   "rpe": {},
+   "rpe": {
+    "m2": 8
+   },
    "alt": {},
    "note": "Liegender beinbeuger 36kg wegen anderem Gerät",
    "back": "",
